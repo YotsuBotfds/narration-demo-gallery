@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101916">
-  <meta name="description" content="Browse narration samples by collection, compare readings, and copy feedback or a media request into a reply.">
+  <meta name="description" content="Browse narration samples by collection, compare readings, and send feedback or a media request.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <title>Narration Demo Gallery</title>
   <link rel="stylesheet" href="style.css">
@@ -69,16 +69,7 @@
 
     <section id="feedback" class="feedback-card" aria-labelledby="feedback-title">
       <h2 id="feedback-title">Requests &amp; feedback</h2>
-      <p class="delivery" id="delivery">Nothing is submitted here; copy and reply to whoever sent you the link.</p>
-      <fieldset id="categories">
-        <legend>What’s it about? <span>Select any</span></legend>
-        <div class="choices">
-          <label><input type="checkbox" value="Media request">Media request</label>
-          <label><input type="checkbox" value="Feedback on a specific audio moment">Feedback on a specific audio moment</label>
-          <label><input type="checkbox" value="Narrator feedback or suggestion">Narrator feedback or suggestion</label>
-          <label><input type="checkbox" value="General feedback">General feedback</label>
-        </div>
-      </fieldset>
+      <p class="delivery" id="delivery">Send a media request, a comment on a moment, or a narrator suggestion through Google Forms. No sign-in is required. Only the gallery owner can view responses.</p>
       <div class="context">
         <label class="field-label" for="clip">Sample <span>Optional</span></label>
         <select id="clip">
@@ -92,17 +83,7 @@
           <button type="button" id="clear-time" class="text-button" hidden>Clear time</button>
         </div>
       </div>
-      <label class="field-label" for="note">Your note or request</label>
-      <textarea id="note" rows="4" maxlength="3000" placeholder="What stood out? What would you like to hear?"></textarea>
-      <div class="copy-row">
-        <button type="button" class="primary" id="copy" aria-describedby="delivery">Copy feedback</button>
-        <p role="status" id="status"></p>
-      </div>
-      <div class="manual" id="manual" hidden>
-        <p id="manual-label">Message to copy by hand</p>
-        <pre id="manual-text" tabindex="0" aria-labelledby="manual-label"></pre>
-      </div>
-      <noscript><p>With JavaScript off, you can listen and write a reply by hand. Include the sample name and time if helpful.</p></noscript>
+      <a class="primary send-link" id="send" rel="noreferrer" href="https://docs.google.com/forms/d/e/1FAIpQLSeXuiyn35CFTEBjIKmwetzVgNuWKwWRkoIQ3P2rZN27syKF2A/viewform">Send feedback</a>
     </section>
   </main>
 </body>

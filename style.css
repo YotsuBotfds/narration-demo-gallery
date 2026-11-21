@@ -104,3 +104,5 @@ button:disabled { cursor: default; }
   .collection-cover, .feedback-card, .sample, .credits { border-radius: .8rem; }
   .topline { padding-block: .5rem; }
 }
+
+.send-link { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
