@@ -1,41 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Listen to two AI narration takes of the same original scene and share a preference or suggest a narrator.">
-<title>Station Clock | A narration listening test</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="Browse narration samples by collection, compare readings, and copy feedback or a media request into a reply.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Narration Demo Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-<main>
-  <header>
-    <p class="eyebrow">A narration listening test</p>
-    <h1>Station Clock</h1>
-    <p class="intro">A station clock skips a beat. Two narrations, one original scene. Which take would you want to keep listening to?</p>
-    <p class="meta">AI-generated · Same stock voice (Fola) · Same direction</p>
-  </header>
-  <section aria-labelledby="listen-title">
-    <h2 id="listen-title">Listen and compare</h2>
-    <p>Listen before revealing the models, if you’d rather judge the voices first.</p>
-    <div class="tracks">
-      <article><p class="eyebrow">Take A</p><h3>59.48 seconds</h3><audio controls preload="none" src="audio/flash.wav" aria-label="Take A"></audio></article>
-      <article><p class="eyebrow">Take B</p><h3>57.84 seconds</h3><audio controls preload="none" src="audio/flash-lite.wav" aria-label="Take B"></audio></article>
+  <a class="skip" href="#collections">Skip to audio samples</a>
+  <header class="masthead">
+    <div class="page-width">
+      <div class="topline">
+        <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <nav aria-label="On this page">
+          <a href="#collections">Listen</a>
+          <a href="#feedback">Feedback</a>
+        </nav>
+      </div>
+      <h1>Narration Demo <em>Gallery</em></h1>
+      <p>Explore the collections, listen to a sample, or suggest what you’d like to hear next.</p>
     </div>
-    <details><summary>Reveal the models</summary><p>A: Gemini 3.8 Flash TTS. B: Gemini 3.8 Flash-Lite TTS.</p></details>
-  </section>
-  <section aria-labelledby="feedback-title">
-    <h2 id="feedback-title">Send feedback or suggest a narrator</h2>
-    <p>What worked: the pauses, the emphasis, or the overall tone? If a moment stood out, add a timestamp. Narrator suggestions are welcome too.</p>
-    <label for="vote">Which take?</label>
-    <select id="vote"><option value="">No preference selected</option><option>Take A</option><option>Take B</option><option>No preference</option></select>
-    <label for="note">What stood out, or who would you suggest?</label>
-    <textarea id="note" rows="4" maxlength="1200" placeholder="A timestamp, a tone note, or a narrator recommendation"></textarea>
-    <button id="copy" type="button">Copy feedback</button>
-    <p id="status" role="status">Paste it into a reply to whoever shared this page. Nothing you type is submitted here.</p>
-    <noscript><p>JavaScript is off. You can still listen, then copy your feedback by hand.</p></noscript>
-  </section>
-</main>
+  </header>
+
+  <main class="page-width layout">
+    <section id="collections" aria-labelledby="collection-title">
+      <div class="collection-cover">
+        <div>
+          <p class="kicker">Collection</p>
+          <h2 id="collection-title">Station Clock</h2>
+          <p>A station clock skips a beat. Compare two AI readings of this original scene, both with the same direction and stock voice, Fola.</p>
+        </div>
+        <span class="clock-face" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="samples">
+        <article class="sample" aria-labelledby="take-a-title">
+          <div class="sample-heading">
+            <h3 id="take-a-title">Take A</h3>
+            <span class="duration">59.48 s</span>
+          </div>
+          <audio id="take-a" controls preload="none" src="audio/flash.wav" aria-label="Station Clock, Take A">
+            <a href="audio/flash.wav">Open the Take A WAV</a>
+          </audio>
+          <a class="note-link" href="#feedback" data-context="take-a" aria-label="Comment on Station Clock, Take A">Comment on this take <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="sample" aria-labelledby="take-b-title">
+          <div class="sample-heading">
+            <h3 id="take-b-title">Take B</h3>
+            <span class="duration">57.84 s</span>
+          </div>
+          <audio id="take-b" controls preload="none" src="audio/flash-lite.wav" aria-label="Station Clock, Take B">
+            <a href="audio/flash-lite.wav">Open the Take B WAV</a>
+          </audio>
+          <a class="note-link" href="#feedback" data-context="take-b" aria-label="Comment on Station Clock, Take B">Comment on this take <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <details class="credits">
+        <summary>Reveal the models</summary>
+        <dl>
+          <div><dt>Take A</dt><dd>Gemini 3.8 Flash TTS</dd></div>
+          <div><dt>Take B</dt><dd>Gemini 3.8 Flash-Lite TTS</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section id="feedback" class="feedback-card" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">Requests &amp; feedback</h2>
+      <p class="delivery" id="delivery">Nothing is submitted here; copy and reply to whoever sent you the link.</p>
+      <fieldset id="categories">
+        <legend>What’s it about? <span>Select any</span></legend>
+        <div class="choices">
+          <label><input type="checkbox" value="Media request">Media request</label>
+          <label><input type="checkbox" value="Feedback on a specific audio moment">Feedback on a specific audio moment</label>
+          <label><input type="checkbox" value="Narrator feedback or suggestion">Narrator feedback or suggestion</label>
+          <label><input type="checkbox" value="General feedback">General feedback</label>
+        </div>
+      </fieldset>
+      <div class="context">
+        <label class="field-label" for="clip">Sample <span>Optional</span></label>
+        <select id="clip">
+          <option value="">No sample</option>
+          <option value="take-a">Station Clock — Take A</option>
+          <option value="take-b">Station Clock — Take B</option>
+        </select>
+        <div class="time-tools">
+          <button type="button" id="add-time" class="secondary" disabled>Add current time</button>
+          <output id="timestamp" aria-label="Attached timestamp" aria-live="polite"></output>
+          <button type="button" id="clear-time" class="text-button" hidden>Clear time</button>
+        </div>
+      </div>
+      <label class="field-label" for="note">Your note or request</label>
+      <textarea id="note" rows="4" maxlength="3000" placeholder="What stood out? What would you like to hear?"></textarea>
+      <div class="copy-row">
+        <button type="button" class="primary" id="copy" aria-describedby="delivery">Copy feedback</button>
+        <p role="status" id="status"></p>
+      </div>
+      <div class="manual" id="manual" hidden>
+        <p id="manual-label">Message to copy by hand</p>
+        <pre id="manual-text" tabindex="0" aria-labelledby="manual-label"></pre>
+      </div>
+      <noscript><p>With JavaScript off, you can listen and write a reply by hand. Include the sample name and time if helpful.</p></noscript>
+    </section>
+  </main>
 </body>
 </html>
