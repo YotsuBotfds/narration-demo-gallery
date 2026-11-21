@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Listen to two AI narration takes of the same original scene and share a preference or suggest a narrator.">
+<title>Station Clock | A narration listening test</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">A narration listening test</p>
+    <h1>Station Clock</h1>
+    <p class="intro">A station clock skips a beat. Two narrations, one original scene. Which take would you want to keep listening to?</p>
+    <p class="meta">AI-generated · Same stock voice (Fola) · Same direction</p>
+  </header>
+  <section aria-labelledby="listen-title">
+    <h2 id="listen-title">Listen and compare</h2>
+    <p>Listen before revealing the models, if you’d rather judge the voices first.</p>
+    <div class="tracks">
+      <article><p class="eyebrow">Take A</p><h3>59.48 seconds</h3><audio controls preload="none" src="audio/flash.wav" aria-label="Take A"></audio></article>
+      <article><p class="eyebrow">Take B</p><h3>57.84 seconds</h3><audio controls preload="none" src="audio/flash-lite.wav" aria-label="Take B"></audio></article>
+    </div>
+    <details><summary>Reveal the models</summary><p>A: Gemini 3.8 Flash TTS. B: Gemini 3.8 Flash-Lite TTS.</p></details>
+  </section>
+  <section aria-labelledby="feedback-title">
+    <h2 id="feedback-title">Send feedback or suggest a narrator</h2>
+    <p>What worked: the pauses, the emphasis, or the overall tone? If a moment stood out, add a timestamp. Narrator suggestions are welcome too.</p>
+    <label for="vote">Which take?</label>
+    <select id="vote"><option value="">No preference selected</option><option>Take A</option><option>Take B</option><option>No preference</option></select>
+    <label for="note">What stood out, or who would you suggest?</label>
+    <textarea id="note" rows="4" maxlength="1200" placeholder="A timestamp, a tone note, or a narrator recommendation"></textarea>
+    <button id="copy" type="button">Copy feedback</button>
+    <p id="status" role="status">Paste it into a reply to whoever shared this page. Nothing you type is submitted here.</p>
+    <noscript><p>JavaScript is off. You can still listen, then copy your feedback by hand.</p></noscript>
+  </section>
+</main>
+</body>
+</html>
